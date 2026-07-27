@@ -19,6 +19,7 @@ class BankAccount():
     def __init__(self,owner_name):
         self.owner_name=owner_name
         self.balance=0
+        self.history=[]
     def deposit(self,amount):
         self.balance+=amount
         print(f"CURRENT BALANCE : {self.balance}")
@@ -31,6 +32,16 @@ class BankAccount():
     def get_balance(self):
         print(f"BALANCE : {self.balance}")
 
+    def print_history(self):
+        print(f"\nTransaction History for {self.owner_name}")
+        if not self.history:
+            print("No transactions recorded.")
+        else:
+            for transaction in self.history:
+                print(transaction)
+
+
+
 mohit=BankAccount("mohit")
 lily=BankAccount("lily")
 
@@ -42,3 +53,6 @@ lily.withdraw(12987)
 
 mohit.get_balance()
 lily.get_balance()
+
+mohit.print_history()
+lily.print_history()
